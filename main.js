@@ -7,7 +7,7 @@ get_reposBtn.addEventListener('click',()=>{
        reposData.innerHTML = `<span>Please write Github username</span>`
     }
     else{
-        fetch('https://api.github.com/users/mahmodawny/repos')
+        fetch(`https://api.github.com/users/${input.value}/repos`)
         .then((res)=>{
             return res.json()
         })
@@ -23,14 +23,25 @@ get_reposBtn.addEventListener('click',()=>{
 
                 let urlText = document.createTextNode('visit')
 
-                urlRepo.href = `https://github.com/mahmodawny/${repo.name}`;
+                urlRepo.href = `https://github.com/${input.value}/${repo.name}`;
                 urlRepo.setAttribute('target','_blank')
 
+                let starsSpan = document.createElement('span')
 
+                let starsText = document.createTextNode(`${repo.stargazers_count} stars`)
 
+                let buttonsDiv= document.createElement('div')
+                buttonsDiv.className='repo-buttons'
+
+                buttonsDiv.appendChild(starsSpan)
+                buttonsDiv.appendChild(urlRepo)
+
+                mainDiv.appendChild(buttonsDiv)
+
+                starsSpan.appendChild(starsText)
                 urlRepo.appendChild(urlText)
-                mainDiv.appendChild(urlRepo)
                 reposData.appendChild(mainDiv)
+                mainDiv.className= 'repo'
             });
         })
     }
